@@ -113,6 +113,17 @@ jobs:
           submodules: recursive
           persist-credentials: false
 
+      - name: Extract full source bundle
+        shell: bash
+        run: |
+          # The repository was populated through the GitHub web uploader,
+          # which skips hidden directories and caps uploads at 100 files.
+          # Restore the complete modified source tree (incl. minirtc) here.
+          unzip -q -o source-bundle.zip
+          test -f xmake.lua
+          test -f deps/submodules/minirtc/xmake.lua
+          echo "Full source bundle restored."
+
       - name: Select corresponding source tag
         shell: bash
         run: |
