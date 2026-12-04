@@ -122,6 +122,8 @@ jobs:
           unzip -q -o source-bundle.zip
           test -f xmake.lua
           test -f deps/submodules/minirtc/xmake.lua
+          # GitHub web upload drops the executable bit on shell scripts.
+          chmod +x apps/ios/scripts/*.sh apps/ios/ci_scripts/*.sh
           echo "Full source bundle restored."
 
       - name: Select corresponding source tag
